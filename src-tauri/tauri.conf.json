@@ -1,0 +1,31 @@
+{
+	"$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+	"productName": "RepoPilot",
+	"version": "0.0.1",
+	"identifier": "com.repopilot.desktop",
+	"build": {
+		"beforeDevCommand": "bun run dev",
+		"beforeBuildCommand": "bun run build",
+		"devUrl": "http://localhost:5173",
+		"frontendDist": "../build"
+	},
+	"app": {
+		"windows": [
+			{
+				"title": "RepoPilot",
+				"width": 1440,
+				"height": 900,
+				"minWidth": 1120,
+				"minHeight": 720
+			}
+		],
+		"security": {
+			"csp": null
+		}
+	},
+	"plugins": {
+		"sql": {
+			"preload": ["sqlite:repopilot.db"]
+		}
+	}
+}
